@@ -1,0 +1,251 @@
+{
+	"ID": "5d368ddd4e9c583998fb28a56686e459",
+	"TypeName": "FlaxEngine.SceneAsset",
+	"EngineBuild": 6605,
+	"Data": [
+		{
+			"ID": "5d368ddd4e9c583998fb28a56686e459",
+			"TypeName": "FlaxEngine.Scene",
+			"LightmapSettings": {
+				"IndirectLightingIntensity": 1.0,
+				"GlobalObjectsScale": 1.0,
+				"ChartsPadding": 3,
+				"AtlasSize": 1024,
+				"BounceCount": 1,
+				"CompressLightmaps": true,
+				"UseGeometryWithNoMaterials": true,
+				"Quality": 10
+			}
+		},
+		{
+			"ID": "466d84e04fd274b72a17c59c92955ce0",
+			"TypeName": "FlaxEngine.DirectionalLight",
+			"ParentID": "5d368ddd4e9c583998fb28a56686e459",
+			"Name": "Sun",
+			"Transform": {
+				"Translation": {
+					"X": 40.0,
+					"Y": 160.0,
+					"Z": 0.0
+				},
+				"Orientation": {
+					"X": -0.9240239262580872,
+					"Y": 0.0759769007563591,
+					"Z": -0.2649601399898529,
+					"W": -0.2649594843387604
+				}
+			},
+			"Color": {
+				"R": 1.0,
+				"G": 0.0,
+				"B": 0.5464744567871094,
+				"A": 1.0
+			}
+		},
+		{
+			"ID": "871c605a4d2237579b3a3c832e81c69b",
+			"TypeName": "FlaxEngine.Sky",
+			"ParentID": "5d368ddd4e9c583998fb28a56686e459",
+			"Name": "Sky",
+			"Transform": {
+				"Translation": {
+					"X": 40.0,
+					"Y": 150.0,
+					"Z": 0.0
+				},
+				"Orientation": {
+					"X": 0.08715573698282242,
+					"Y": 0.0,
+					"Z": 0.0,
+					"W": 0.9961947202682495
+				}
+			},
+			"Sun": "466d84e04fd274b72a17c59c92955ce0"
+		},
+		{
+			"ID": "3afa338246e162873d1027a994ac4b80",
+			"TypeName": "FlaxEngine.SkyLight",
+			"ParentID": "5d368ddd4e9c583998fb28a56686e459",
+			"Name": "SkyLight",
+			"Brightness": 2.5,
+			"CustomTexture": "c54410104ff39427bc11e5bc761d66b0"
+		},
+		{
+			"ID": "aac3a54546d49b8d0f62a1a49e8a76dc",
+			"TypeName": "FlaxEngine.StaticModel",
+			"ParentID": "5d368ddd4e9c583998fb28a56686e459",
+			"Name": "Floor",
+			"Transform": {
+				"Scale": {
+					"X": 4.0,
+					"Y": 0.5,
+					"Z": 4.0
+				}
+			},
+			"Model": "b43f0f8f4aaba3f3156896a5a22ba493",
+			"Buffer": {
+				"Entries": [
+					{
+						"Material": "1771b53343d461faacdf2c8581b1fdbb",
+						"ShadowsMode": 3,
+						"Visible": true,
+						"ReceiveDecals": true
+					}
+				]
+			}
+		},
+		{
+			"ID": "c7dee9c94974e51815c5db8ccaea9184",
+			"TypeName": "FlaxEngine.Camera",
+			"ParentID": "5d368ddd4e9c583998fb28a56686e459",
+			"Name": "Camera",
+			"Transform": {
+				"Translation": {
+					"X": 0.0,
+					"Y": 127.0,
+					"Z": 0.0
+				},
+				"Orientation": {
+					"X": -0.17348343133926392,
+					"Y": -0.04295670613646507,
+					"Z": -0.007574449758976698,
+					"W": 0.9838703870773315
+				}
+			}
+		},
+		{
+			"ID": "d9ed3be047426345d9b3c7ae05fc4c32",
+			"TypeName": "Game.CloudRenderer",
+			"ParentID": "c7dee9c94974e51815c5db8ccaea9184",
+			"V": {
+	"imgSize": 64,
+	"Sun": "466d84e04fd274b72a17c59c92955ce0",
+	"CloudBounds": "8673af1542362bbbabbefca66a43a0c0",
+	"Steps": 50,
+	"PhaseParams": {
+		"X": 0.82,
+		"Y": 0.8,
+		"Z": 0.2,
+		"W": 0.08
+	},
+	"CloudScale": 0.001,
+	"DetailCloudScale": 1.0,
+	"DensityThreshold": 0.41416883,
+	"DensityMultiplier": 1.0,
+	"LightAbsorbtion": 0.3,
+	"DarknessThreshold": -0.1,
+	"LightAbsorptionThroughCloud": 0.08,
+	"LightSteps": 4,
+	"EdgeFade": {
+		"X": 1000.0,
+		"Y": 1000.0
+	},
+	"CloudsData": [
+		{
+			"cloudTexture": "bd70cc40480a5e1b7a0cbabad45d9a43",
+			"pointsABuffer": "6ad83ee44ef6471afb48c2bea97a878e",
+			"pointsBBuffer": "3e1b180648892e35f7bdc886131d3070",
+			"pointsCBuffer": "e9665d354f70aa53692639a064e61eef",
+			"ComputeData": {
+				"cellsA": 8,
+				"cellsB": 50,
+				"cellsC": 21,
+				"imgSize": 256,
+				"persistence": 0.9
+			}
+		},
+		{
+			"cloudTexture": "f0c114ef47ef9b49aa7c2a91bd80a876",
+			"pointsABuffer": "b05b58fa484429be7b6626bc37f6efbd",
+			"pointsBBuffer": "e332b36c4b045039bf417187e96567c8",
+			"pointsCBuffer": "296a075c4ae748cd05f6a982b8131052",
+			"ComputeData": {
+				"cellsA": 6,
+				"cellsB": 5,
+				"cellsC": 4,
+				"imgSize": 64,
+				"persistence": 0.5
+			}
+		}
+	],
+	"Shader": "00000258ac09da6f0000004300000073"
+},
+			"Location": 1
+		},
+		{
+			"ID": "f07aca0d488d2724dd3c30a4b1a0c3cc",
+			"TypeName": "FlaxEngine.StaticModel",
+			"ParentID": "5d368ddd4e9c583998fb28a56686e459",
+			"Name": "Cube",
+			"Transform": {
+				"Translation": {
+					"X": -120.968994140625,
+					"Y": 78.02981567382813,
+					"Z": 96.89781188964844
+				}
+			},
+			"Model": "b43f0f8f4aaba3f3156896a5a22ba493",
+			"Buffer": {
+				"Entries": [
+					{
+						"Material": "00000000000000000000000000000000",
+						"ShadowsMode": 3,
+						"Visible": true,
+						"ReceiveDecals": true
+					}
+				]
+			}
+		},
+		{
+			"ID": "d03e8f224c78294caa27af9c1750b3c4",
+			"TypeName": "FlaxEngine.PostFxVolume",
+			"ParentID": "5d368ddd4e9c583998fb28a56686e459",
+			"Name": "PostFxVolume",
+			"IsBounded": false,
+			"Settings": {
+				"AO": {},
+				"GI": {},
+				"Bloom": {
+					"OverrideFlags": 7
+				},
+				"ToneMapping": {
+					"OverrideFlags": 4,
+					"Mode": 3
+				},
+				"ColorGrading": {},
+				"EyeAdaptation": {
+					"OverrideFlags": 1,
+					"Mode": 0
+				},
+				"CameraArtifacts": {},
+				"LensFlares": {},
+				"DepthOfField": {},
+				"MotionBlur": {},
+				"SSR": {},
+				"AA": {
+					"OverrideFlags": 1,
+					"Mode": 2
+				},
+				"PostFxMaterials": {}
+			}
+		},
+		{
+			"ID": "8673af1542362bbbabbefca66a43a0c0",
+			"TypeName": "FlaxEngine.BoxCollider",
+			"ParentID": "5d368ddd4e9c583998fb28a56686e459",
+			"Name": "BoxCollider",
+			"Transform": {
+				"Translation": {
+					"X": 0.0,
+					"Y": 8000.0,
+					"Z": -3000.0
+				}
+			},
+			"Size": {
+				"X": 100000.0,
+				"Y": 1000.0,
+				"Z": 100000.0
+			}
+		}
+	]
+}
