@@ -34,12 +34,6 @@
 					"Z": -0.2649601399898529,
 					"W": -0.2649594843387604
 				}
-			},
-			"Color": {
-				"R": 1.0,
-				"G": 0.0,
-				"B": 0.5464744567871094,
-				"A": 1.0
 			}
 		},
 		{
@@ -106,10 +100,10 @@
 					"Z": 0.0
 				},
 				"Orientation": {
-					"X": -0.17348343133926392,
-					"Y": -0.04295670613646507,
-					"Z": -0.007574449758976698,
-					"W": 0.9838703870773315
+					"X": -0.04357840493321419,
+					"Y": -0.04357786849141121,
+					"Z": -0.0019026740919798613,
+					"W": 0.99809730052948
 				}
 			}
 		},
@@ -121,49 +115,60 @@
 	"imgSize": 64,
 	"Sun": "466d84e04fd274b72a17c59c92955ce0",
 	"CloudBounds": "8673af1542362bbbabbefca66a43a0c0",
-	"Steps": 50,
+	"Steps": 30,
 	"PhaseParams": {
 		"X": 0.82,
 		"Y": 0.8,
 		"Z": 0.2,
 		"W": 0.08
 	},
-	"CloudScale": 0.001,
-	"DetailCloudScale": 1.0,
-	"DensityThreshold": 0.41416883,
-	"DensityMultiplier": 1.0,
+	"ShapeNoiseWeights": {
+		"X": 1.0,
+		"Y": 0.0,
+		"Z": 0.0,
+		"W": 0.0
+	},
+	"DetailNoiseWeights": {
+		"X": 1.0,
+		"Y": 0.0,
+		"Z": 0.0
+	},
+	"CloudScale": 0.0010000038,
+	"DetailCloudScale": 3.0,
+	"DensityThreshold": -1.0,
+	"DensityMultiplier": 0.79999995,
 	"LightAbsorbtion": 0.3,
 	"DarknessThreshold": -0.1,
 	"LightAbsorptionThroughCloud": 0.08,
 	"LightSteps": 4,
 	"EdgeFade": {
-		"X": 1000.0,
-		"Y": 1000.0
+		"X": 100.0,
+		"Y": 100.0
 	},
 	"CloudsData": [
 		{
-			"cloudTexture": "bd70cc40480a5e1b7a0cbabad45d9a43",
-			"pointsABuffer": "6ad83ee44ef6471afb48c2bea97a878e",
-			"pointsBBuffer": "3e1b180648892e35f7bdc886131d3070",
-			"pointsCBuffer": "e9665d354f70aa53692639a064e61eef",
+			"cloudTexture": "6db35e9e4ee2442065f23a96fda29794",
+			"pointsABuffer": "4d47def147aac55d8a8b04a4972b0393",
+			"pointsBBuffer": "5695b81e442daeee77c057b4c2d85967",
+			"pointsCBuffer": "7fece2ae4e8aedf34a5b8ca72de835b2",
 			"ComputeData": {
 				"cellsA": 8,
 				"cellsB": 50,
 				"cellsC": 21,
 				"imgSize": 256,
-				"persistence": 0.9
+				"persistence": 0.25
 			}
 		},
 		{
-			"cloudTexture": "f0c114ef47ef9b49aa7c2a91bd80a876",
-			"pointsABuffer": "b05b58fa484429be7b6626bc37f6efbd",
-			"pointsBBuffer": "e332b36c4b045039bf417187e96567c8",
-			"pointsCBuffer": "296a075c4ae748cd05f6a982b8131052",
+			"cloudTexture": "8c66f2924dbfa2d07ad331bd237f8fa9",
+			"pointsABuffer": "7728007f41d543f361003f838b3e0072",
+			"pointsBBuffer": "7a2e7abe4db7682493c1c4b1b2f8d608",
+			"pointsCBuffer": "d4eb2263491bae65fbb806b601afb0f1",
 			"ComputeData": {
 				"cellsA": 6,
 				"cellsB": 5,
 				"cellsC": 4,
-				"imgSize": 64,
+				"imgSize": 16,
 				"persistence": 0.5
 			}
 		}
@@ -237,7 +242,7 @@
 			"Transform": {
 				"Translation": {
 					"X": 0.0,
-					"Y": 8000.0,
+					"Y": 5000.0,
 					"Z": -3000.0
 				}
 			},

@@ -146,6 +146,7 @@ float buffer1;
 float3 SunDir;
 float buffer2;
 float2 ProjectionAB;
+float Time;
 META_CB_END
 
 // Texture3D<float4> _NoiseTex;
@@ -155,6 +156,9 @@ META_CB_END
 
 META_CB_BEGIN(2, CloudParams)
 float4 PhaseParams;
+float4 ShapeNoiseWeights;
+float3 DetailNoiseWeights;
+float DetailNoiseWeight;
 float3 BoundsMin;
 float CloudScale;
 float3 BoundsMax;
@@ -167,6 +171,7 @@ float DensityMultiplier;
 float LightAbsorbtion;
 float DarknessThreshold;
 float LightAbsorptionThroughCloud;
+float DetailNoiseScale;
 int Steps;
 int LightSteps;
 META_CB_END
@@ -186,6 +191,11 @@ int permp(int i1, int i2)
 float sdfSphere(float3 p, float3 c, float r)
 {
    return distance(p, c) - r;
+}
+
+float remap(float v, float minOld, float maxOld, float minNew, float maxNew)
+{
+    return minNew + (v-minOld) * (maxNew - minNew) / (maxOld-minOld);
 }
 
 // float Raymarch(float3 position, float3 direction)
@@ -308,7 +318,8 @@ float4 PS_Fullscreen(Quad_VS2PS i) : SV_Target0
     float3 main = Input.SampleLevel(SamplerLinearClamp, uv, 0).rgb;
     float3 startPos = CameraPos;
     float3 rayVector = worldPos - startPos;
-    float3 rayDir = normalize(rayVector);
+    float2 noise = float2(rand1(uv.x + Time), rand1(uv.y + Time)) * 0.5;
+    float3 rayDir = normalize(rayVector + float3(noise.x, noise.y, 0));
     float rayLength = length(rayVector);
 
     float2 boxInfo = RayBoxDst(BoundsMin, BoundsMax, startPos, rayDir);

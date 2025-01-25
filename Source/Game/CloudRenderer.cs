@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using FlaxEditor;
 using FlaxEngine;
 using FlaxEngine.Tools;
 using static Game.CloudRenderer;
@@ -40,11 +41,12 @@ namespace Game
         [Range(0,100)]
         public int Steps;
         public Float4 PhaseParams;
+        public Float4 ShapeNoiseWeights;
+        public Float3 DetailNoiseWeights;
         public Float3 CloudOffset;
         [Range(0, 1)]
         public float CloudScale;
         public float DetailCloudScale;
-        [Range(-1, 1)]
         public float DensityThreshold;
         [Range(-1, 1)]
         public float DensityMultiplier;
@@ -52,6 +54,7 @@ namespace Game
         public float DarknessThreshold;
         public float LightAbsorptionThroughCloud;
         public int LightSteps;
+        public float DetailNoiseWeight;
         public Float2 EdgeFade;
 
         public CloudData[] CloudsData = new CloudData[2];
@@ -86,12 +89,16 @@ namespace Game
             public Float3 SunDir;
             public float buffer2;
             public Float2 ProjectionAB;
+            public float Time;
         }
 
         [StructLayout(LayoutKind.Sequential)]
         struct CloudParams
         {
             public Float4 PhaseParams;
+            public Float4 ShapeNoiseWeights;
+            public Float3 DetailNoiseWeights;
+            public float DetailNoiseWeight;
             public Float3 BoundsMin;
             public float CloudScale;
             public Float3 BoundsMax;
@@ -104,6 +111,7 @@ namespace Game
             public float LightAbsorbtion;
             public float DarknessThreshold;
             public float LightAbsorptionThroughCloud;
+            public float DetailNoiseScale;
             public int Steps;
             public int LightSteps;
         }
@@ -280,6 +288,7 @@ namespace Game
                 renderData.CameraPos = cam.Position;
                 renderData.CameraDir = cam.Direction;
                 renderData.ProjectionAB = new Float2(cam.NearPlane, cam.FarPlane);
+                renderData.Time = Time.TimeSinceStartup;
 
                 context.UpdateCB(cb1, new IntPtr(&renderData));
             }
@@ -302,6 +311,9 @@ namespace Game
                 cloudParams.LightAbsorptionThroughCloud = LightAbsorptionThroughCloud;
                 cloudParams.DensityThreshold = DensityThreshold;
                 cloudParams.EdgeFade = EdgeFade;
+                cloudParams.ShapeNoiseWeights = ShapeNoiseWeights;
+                cloudParams.DetailNoiseWeights = DetailNoiseWeights;
+                cloudParams.DetailNoiseWeight = DetailNoiseWeight;
 
                 context.UpdateCB(cb2, new IntPtr(&cloudParams));
             }
