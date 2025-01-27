@@ -2,6 +2,7 @@
 #include "Content/noise.hlsl"
 
 META_CB_BEGIN(0, ComputeData)
+float4 ChannelMask;
 uint cellsA, cellsB, cellsC;
 uint imgSize;
 float persistence;
@@ -11,7 +12,7 @@ StructuredBuffer<float3> pointsA : register(t3);
 StructuredBuffer<float3> pointsB : register(t4);
 StructuredBuffer<float3> pointsC : register(t5);
 
-RWTexture3D<float> Result : register(u0);
+RWTexture3D<float4> Result : register(u0);
 
 static const int3 offsets[] =
 {
@@ -120,9 +121,9 @@ void CS_Worley3D(uint3 groupID : SV_DispatchThreadID)
 
     noiseSum /= maxVal;
 
-    float newColor = noiseSum;//float4(noiseSum, noiseSum, noiseSum, 1);
+    // float4 newColor = float4(noiseSum * ChannelMask.x, noiseSum * ChannelMask.y, noiseSum * ChannelMask.z, noiseSum * ChannelMask.w);
     float3 index = groupID;
-    Result[index.xyz] = newColor;
+    Result[index.xyz] = Result[index.xyz] * (1-ChannelMask) + noiseSum * ChannelMask;
 }
 
 // Fragment Shader start
@@ -171,15 +172,14 @@ float DensityMultiplier;
 float LightAbsorbtion;
 float DarknessThreshold;
 float LightAbsorptionThroughCloud;
-float DetailNoiseScale;
 int Steps;
 int LightSteps;
 META_CB_END
 
 Texture2D Input : register(t0);
 Texture2D Depth : register(t1);
-Texture3D<float> Cloud : register(t2);
-Texture3D<float> DetailCloud : register(t3);
+Texture3D<float4> Cloud : register(t2);
+Texture3D<float4> DetailCloud : register(t3);
 
 int permp(int i1, int i2)
 {
@@ -252,7 +252,7 @@ float2 RayBoxDst(float3 boundsMin, float3 boundsMax, float3 rayOrigin, float3 ra
     return float2(dstToBox, dstInsideBox);
 }
 
-float3 SampleDensity(float3 position, float3 entry)
+float SampleDensity(float3 position, float3 entry)
 {
     float3 size = BoundsMax - BoundsMin;
     float3 boundsCenter = (BoundsMin + BoundsMax) * 0.5;
@@ -264,15 +264,38 @@ float3 SampleDensity(float3 position, float3 entry)
     float gMin = .2;
     float gMax = .7;
     float heightPercent = (position.y - BoundsMin.y) / size.y;
+    float heightGradient = saturate(remap(heightPercent, 0.0, gMin, 0, 1)) * saturate(remap(heightPercent, 1, gMax, 0, 1));
+    heightGradient *= edgeWeight;
 
-    float3 uvw1 = position * CloudScale * 0.01 + CloudOffset * 0.1;
-    float shape = 1 - Cloud.SampleLevel(SamplerLinearWrap, uvw1, 0).r;
+    float3 uvw = position * CloudScale * 0.01 + CloudOffset * 0.1;
 
-    // float3 uvw2 = position * DetailCloudScale * 0.0001 + CloudOffset * 0.1;
-    // shape -= DetailCloud.SampleLevel(SamplerLinearWrap, uvw2, 0);
-
-    float density = max(0, shape - DensityThreshold) * DensityMultiplier;
+    float4 shape = 1 - Cloud.SampleLevel(SamplerLinearWrap, uvw, 0);
+    float4 density = max(0, shape - DensityThreshold) * DensityMultiplier;
     return density * edgeWeight;
+
+    // Calculate base shape density
+    float4 shapeNoise = Cloud.SampleLevel(SamplerLinearWrap, uvw, 0);
+    float4 normalizedShapeWeights = ShapeNoiseWeights / dot(ShapeNoiseWeights, 1);
+    float shapeFBM = dot(shapeNoise, normalizedShapeWeights) * heightGradient;
+    float baseShapeDensity = shapeFBM + DensityThreshold * .1;
+
+    // Save sampling from detail tex if shape density <= 0
+    if (baseShapeDensity > 0) {
+        // Sample detail noise
+        float3 detailSamplePos = position * DetailCloudScale;
+        float4 detailNoise = DetailCloud.SampleLevel(SamplerLinearWrap, detailSamplePos, 0);
+        float3 normalizedDetailWeights = DetailNoiseWeights / dot(DetailNoiseWeights, 1);
+        float detailFBM = dot(detailNoise, normalizedDetailWeights);
+
+        // Subtract detail noise from base shape (weighted by inverse density so that edges get eroded more than centre)
+        float oneMinusShape = 1 - shapeFBM;
+        float detailErodeWeight = oneMinusShape * oneMinusShape * oneMinusShape;
+        float cloudDensity = baseShapeDensity - (1-detailFBM) * detailErodeWeight * DetailNoiseWeight;
+    
+        return cloudDensity * DensityMultiplier * 0.1;
+    }
+    return 0;
+
 }
 
 float LightMarch(float3 position, float3 entry)

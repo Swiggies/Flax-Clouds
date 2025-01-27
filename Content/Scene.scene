@@ -135,23 +135,31 @@
 	},
 	"CloudScale": 0.0010000038,
 	"DetailCloudScale": 3.0,
-	"DensityThreshold": -1.0,
-	"DensityMultiplier": 0.79999995,
+	"DensityThreshold": 0.5,
+	"DensityMultiplier": 1.0,
 	"LightAbsorbtion": 0.3,
 	"DarknessThreshold": -0.1,
 	"LightAbsorptionThroughCloud": 0.08,
 	"LightSteps": 4,
+	"DetailNoiseWeight": 1.0,
 	"EdgeFade": {
 		"X": 100.0,
 		"Y": 100.0
 	},
 	"CloudsData": [
 		{
-			"cloudTexture": "6db35e9e4ee2442065f23a96fda29794",
-			"pointsABuffer": "4d47def147aac55d8a8b04a4972b0393",
-			"pointsBBuffer": "5695b81e442daeee77c057b4c2d85967",
-			"pointsCBuffer": "7fece2ae4e8aedf34a5b8ca72de835b2",
+			"cloudTexture": "aeb6a5f141043d6722cb7ba902751849",
+			"pointsABuffer": "69888552417088fb1f4e3bb3262aca47",
+			"pointsBBuffer": "98c9e7184748e21bafb3eeb52f68767d",
+			"pointsCBuffer": "dcbb318944f95a62b73e539731f38c5b",
+			"Resoultion": 256,
 			"ComputeData": {
+				"ChannelMask": {
+					"X": 0.0,
+					"Y": 0.0,
+					"Z": 0.0,
+					"W": 0.0
+				},
 				"cellsA": 8,
 				"cellsB": 50,
 				"cellsC": 21,
@@ -160,11 +168,18 @@
 			}
 		},
 		{
-			"cloudTexture": "8c66f2924dbfa2d07ad331bd237f8fa9",
-			"pointsABuffer": "7728007f41d543f361003f838b3e0072",
-			"pointsBBuffer": "7a2e7abe4db7682493c1c4b1b2f8d608",
-			"pointsCBuffer": "d4eb2263491bae65fbb806b601afb0f1",
+			"cloudTexture": "d555cb8a4b2ce7aa29f23197b38baf83",
+			"pointsABuffer": "679b8bb147b9bcd6329095944fb3dfd3",
+			"pointsBBuffer": "5830b3624166f707177c68888bb2a6bc",
+			"pointsCBuffer": "27b8c23546fbe386987d2ba5f7f55333",
+			"Resoultion": 16,
 			"ComputeData": {
+				"ChannelMask": {
+					"X": 0.0,
+					"Y": 0.0,
+					"Z": 0.0,
+					"W": 0.0
+				},
 				"cellsA": 6,
 				"cellsB": 5,
 				"cellsC": 4,
@@ -242,8 +257,8 @@
 			"Transform": {
 				"Translation": {
 					"X": 0.0,
-					"Y": 5000.0,
-					"Z": -3000.0
+					"Y": 10000.0,
+					"Z": 30000.0
 				}
 			},
 			"Size": {
