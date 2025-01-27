@@ -15,7 +15,7 @@ namespace Game
         [HideInEditor] public Float4 ChannelMask;
         public uint cellsA, cellsB, cellsC;
         [HideInEditor] public uint imgSize;
-        public float persistence;
+        [Range(0.0f, 1.0f)]public float persistence;
     }
 
     public class CloudData
@@ -25,9 +25,9 @@ namespace Game
         [HideInEditor]public GPUBuffer pointsBBuffer;
         [HideInEditor]public GPUBuffer pointsCBuffer;
         [Limit(8, 512, 8*2)]
-        public uint Resoultion;
+        public uint Resoultion = 8;
 
-        public ComputeData ComputeData;
+        public ComputeData[] ComputeData = new Game.ComputeData[4];
 
         public void Cleanup()
         {
@@ -63,7 +63,9 @@ namespace Game
         public Float3 CloudOffset;
         [Range(0, 1)]
         public float CloudScale;
+        [Limit(0, sliderSpeed:0.01f)]
         public float DetailCloudScale;
+        [Limit(-10, sliderSpeed: 0.05f)]
         public float DensityThreshold;
         [Range(-1, 1)]
         public float DensityMultiplier;
@@ -137,7 +139,6 @@ namespace Game
 #if FLAX_EDITOR
             // Register for asset reloading event and dispose resources that use shader
             Content.AssetReloading += OnAssetReloading;
-            Editor.Instance.Windows.EditWin.Viewport.Task.AddCustomPostFx(this);
 #endif
 
             // Register postFx to game view
@@ -159,7 +160,6 @@ namespace Game
             MainRenderTask.Instance.RemoveCustomPostFx(this);
 #if FLAX_EDITOR
             Content.AssetReloading -= OnAssetReloading;
-            Editor.Instance.Windows.EditWin.Viewport.Task.RemoveCustomPostFx(this);
 #endif
             ReleaseShader();
         }
@@ -223,16 +223,24 @@ namespace Game
                     {
                         CloudsData[y].Cleanup();
 
-                        ComputeData computeData = CloudsData[y].ComputeData;
-                        computeData.imgSize = CloudsData[y].Resoultion;
+                        Debug.Log(CloudsData[y].Resoultion);
 
-                        var texDesc = GPUTextureDescription.New3D(Vector3.One * computeData.imgSize, PixelFormat.R16G16B16A16_Float, GPUTextureFlags.UnorderedAccess | GPUTextureFlags.ShaderResource);
+                        var texDesc = GPUTextureDescription.New3D(Vector3.One * CloudsData[y].Resoultion, PixelFormat.R16G16B16A16_Float, GPUTextureFlags.UnorderedAccess | GPUTextureFlags.ShaderResource);
                         CloudsData[y].cloudTexture = new GPUTexture();
                         CloudsData[y].cloudTexture.Name = $"Cloud Texture {y}";
                         CloudsData[y].cloudTexture.Init(ref texDesc);
 
+                        CloudsData[y].pointsABuffer = GPUDevice.Instance.CreateBuffer($"Points A {y}");
+                        CloudsData[y].pointsBBuffer = GPUDevice.Instance.CreateBuffer($"Points B {y}");
+                        CloudsData[y].pointsCBuffer = GPUDevice.Instance.CreateBuffer($"Points C {y}");
+
+                        Debug.Log(y);
                         for (int x = 0; x < 4; x++)
                         {
+                            Debug.Log(x);
+                            ComputeData computeData = CloudsData[y].ComputeData[x];
+                            computeData.imgSize = CloudsData[y].Resoultion;
+
                             if (x == 0)
                                 computeData.ChannelMask = new Float4(1,0,0,0);
                             else if (x == 1)
@@ -248,9 +256,7 @@ namespace Game
                             GenerateWorleyPoints(ref pointsB, (int)computeData.cellsB, (int)computeData.imgSize);
                             Float3[] pointsC = new Float3[computeData.cellsC * computeData.cellsC * computeData.cellsC];
                             GenerateWorleyPoints(ref pointsC, (int)computeData.cellsC, (int)computeData.imgSize);
-
-
-                            CloudsData[y].pointsABuffer = GPUDevice.Instance.CreateBuffer($"Points A {y}");
+                       
                             GPUBufferDescription Adesc = GPUBufferDescription.Buffer(pointsA.Length * sizeof(float) * 3, GPUBufferFlags.Structured | GPUBufferFlags.ShaderResource, PixelFormat.R32G32B32_Float, 0, sizeof(float) * 3);
                             CloudsData[y].pointsABuffer.Init(ref Adesc);
                             fixed (Float3* ptr = pointsA)
@@ -258,7 +264,6 @@ namespace Game
                                 context.UpdateBuffer(CloudsData[y].pointsABuffer, new IntPtr(ptr), (uint)(sizeof(float) * 3 * pointsA.Length));
                             }
 
-                            CloudsData[y].pointsBBuffer = GPUDevice.Instance.CreateBuffer($"Points B {y}");
                             GPUBufferDescription Bdesc = GPUBufferDescription.Buffer(pointsB.Length * sizeof(float) * 3, GPUBufferFlags.Structured | GPUBufferFlags.ShaderResource, PixelFormat.R32G32B32_Float, 0, sizeof(float) * 3);
                             CloudsData[y].pointsBBuffer.Init(ref Bdesc);
                             fixed (Float3* ptr = pointsB)
@@ -266,8 +271,6 @@ namespace Game
                                 context.UpdateBuffer(CloudsData[y].pointsBBuffer, new IntPtr(ptr), (uint)(sizeof(float) * 3 * pointsB.Length));
                             }
 
-
-                            CloudsData[y].pointsCBuffer = GPUDevice.Instance.CreateBuffer($"Points C {y}");
                             GPUBufferDescription Cdesc = GPUBufferDescription.Buffer(pointsC.Length * sizeof(float) * 3, GPUBufferFlags.Structured | GPUBufferFlags.ShaderResource, PixelFormat.R32G32B32_Float, 0, sizeof(float) * 3);
                             CloudsData[y].pointsCBuffer.Init(ref Cdesc);
                             fixed (Float3* ptr = pointsC)

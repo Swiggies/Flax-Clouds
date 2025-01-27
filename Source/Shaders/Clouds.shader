@@ -267,14 +267,13 @@ float SampleDensity(float3 position, float3 entry)
     float heightGradient = saturate(remap(heightPercent, 0.0, gMin, 0, 1)) * saturate(remap(heightPercent, 1, gMax, 0, 1));
     heightGradient *= edgeWeight;
 
-    float3 uvw = position * CloudScale * 0.01 + CloudOffset * 0.1;
+    float3 uvw = position * CloudScale * 0.001 + CloudOffset * 0.1;
 
-    float4 shape = 1 - Cloud.SampleLevel(SamplerLinearWrap, uvw, 0);
-    float4 density = max(0, shape - DensityThreshold) * DensityMultiplier;
-    return density * edgeWeight;
+    // float4 shape = 1 - Cloud.SampleLevel(SamplerLinearWrap, uvw, 0);
+    // float4 density = max(0, shape - DensityThreshold) * DensityMultiplier;
 
     // Calculate base shape density
-    float4 shapeNoise = Cloud.SampleLevel(SamplerLinearWrap, uvw, 0);
+    float4 shapeNoise = 1-Cloud.SampleLevel(SamplerLinearWrap, uvw, 0);
     float4 normalizedShapeWeights = ShapeNoiseWeights / dot(ShapeNoiseWeights, 1);
     float shapeFBM = dot(shapeNoise, normalizedShapeWeights) * heightGradient;
     float baseShapeDensity = shapeFBM + DensityThreshold * .1;
@@ -282,8 +281,8 @@ float SampleDensity(float3 position, float3 entry)
     // Save sampling from detail tex if shape density <= 0
     if (baseShapeDensity > 0) {
         // Sample detail noise
-        float3 detailSamplePos = position * DetailCloudScale;
-        float4 detailNoise = DetailCloud.SampleLevel(SamplerLinearWrap, detailSamplePos, 0);
+        float3 detailSamplePos = position * DetailCloudScale * 0.01;
+        float4 detailNoise = 1-DetailCloud.SampleLevel(SamplerLinearWrap, detailSamplePos, 0);
         float3 normalizedDetailWeights = DetailNoiseWeights / dot(DetailNoiseWeights, 1);
         float detailFBM = dot(detailNoise, normalizedDetailWeights);
 
@@ -341,7 +340,7 @@ float4 PS_Fullscreen(Quad_VS2PS i) : SV_Target0
     float3 main = Input.SampleLevel(SamplerLinearClamp, uv, 0).rgb;
     float3 startPos = CameraPos;
     float3 rayVector = worldPos - startPos;
-    float2 noise = float2(rand1(uv.x + Time), rand1(uv.y + Time)) * 0.5;
+    float2 noise = float2(rand1(uv.x + Time), rand1(uv.y + Time));
     float3 rayDir = normalize(rayVector + float3(noise.x, noise.y, 0));
     float rayLength = length(rayVector);
 

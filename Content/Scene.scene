@@ -96,7 +96,7 @@
 			"Transform": {
 				"Translation": {
 					"X": 0.0,
-					"Y": 127.0,
+					"Y": 100.0,
 					"Z": 0.0
 				},
 				"Orientation": {
@@ -115,77 +115,159 @@
 	"imgSize": 64,
 	"Sun": "466d84e04fd274b72a17c59c92955ce0",
 	"CloudBounds": "8673af1542362bbbabbefca66a43a0c0",
-	"Steps": 30,
+	"Steps": 50,
 	"PhaseParams": {
 		"X": 0.82,
 		"Y": 0.8,
-		"Z": 0.2,
+		"Z": 0.02,
 		"W": 0.08
 	},
 	"ShapeNoiseWeights": {
 		"X": 1.0,
-		"Y": 0.0,
-		"Z": 0.0,
-		"W": 0.0
+		"Y": 0.5,
+		"Z": -0.3,
+		"W": 0.2
 	},
 	"DetailNoiseWeights": {
 		"X": 1.0,
 		"Y": 0.0,
 		"Z": 0.0
 	},
-	"CloudScale": 0.0010000038,
-	"DetailCloudScale": 3.0,
-	"DensityThreshold": 0.5,
+	"CloudScale": 0.0020435138,
+	"DetailCloudScale": 0.67999995,
+	"DensityThreshold": -4.549999,
 	"DensityMultiplier": 1.0,
 	"LightAbsorbtion": 0.3,
 	"DarknessThreshold": -0.1,
 	"LightAbsorptionThroughCloud": 0.08,
 	"LightSteps": 4,
-	"DetailNoiseWeight": 1.0,
+	"DetailNoiseWeight": 0.8,
 	"EdgeFade": {
-		"X": 100.0,
-		"Y": 100.0
+		"X": 0.2,
+		"Y": 0.2
 	},
 	"CloudsData": [
 		{
-			"cloudTexture": "aeb6a5f141043d6722cb7ba902751849",
-			"pointsABuffer": "69888552417088fb1f4e3bb3262aca47",
-			"pointsBBuffer": "98c9e7184748e21bafb3eeb52f68767d",
-			"pointsCBuffer": "dcbb318944f95a62b73e539731f38c5b",
+			"cloudTexture": "ee4e1b244b7e879e9b329fadf11ba7d6",
+			"pointsABuffer": "c9ae2aff48457747657abeae3efd0308",
+			"pointsBBuffer": "bcc39dd74f656e803e79d9908a6c8e90",
+			"pointsCBuffer": "5abb00b54e615bd7e928bf8fc6fd8107",
 			"Resoultion": 256,
-			"ComputeData": {
-				"ChannelMask": {
-					"X": 0.0,
-					"Y": 0.0,
-					"Z": 0.0,
-					"W": 0.0
+			"ComputeData": [
+				{
+					"ChannelMask": {
+						"X": 0.0,
+						"Y": 0.0,
+						"Z": 0.0,
+						"W": 0.0
+					},
+					"cellsA": 4,
+					"cellsB": 7,
+					"cellsC": 8,
+					"imgSize": 0,
+					"persistence": 1.0
 				},
-				"cellsA": 8,
-				"cellsB": 50,
-				"cellsC": 21,
-				"imgSize": 256,
-				"persistence": 0.25
-			}
+				{
+					"ChannelMask": {
+						"X": 0.0,
+						"Y": 0.0,
+						"Z": 0.0,
+						"W": 0.0
+					},
+					"cellsA": 4,
+					"cellsB": 7,
+					"cellsC": 8,
+					"imgSize": 0,
+					"persistence": 0.54192543
+				},
+				{
+					"ChannelMask": {
+						"X": 0.0,
+						"Y": 0.0,
+						"Z": 0.0,
+						"W": 0.0
+					},
+					"cellsA": 5,
+					"cellsB": 7,
+					"cellsC": 8,
+					"imgSize": 0,
+					"persistence": 0.6625544
+				},
+				{
+					"ChannelMask": {
+						"X": 0.0,
+						"Y": 0.0,
+						"Z": 0.0,
+						"W": 0.0
+					},
+					"cellsA": 1,
+					"cellsB": 7,
+					"cellsC": 8,
+					"imgSize": 0,
+					"persistence": 0.49534157
+				}
+			]
 		},
 		{
-			"cloudTexture": "d555cb8a4b2ce7aa29f23197b38baf83",
-			"pointsABuffer": "679b8bb147b9bcd6329095944fb3dfd3",
-			"pointsBBuffer": "5830b3624166f707177c68888bb2a6bc",
-			"pointsCBuffer": "27b8c23546fbe386987d2ba5f7f55333",
+			"cloudTexture": "d4f8a43f46c168fd9bb14a8a24847b01",
+			"pointsABuffer": "c061234547976acc85a0b198f5408173",
+			"pointsBBuffer": "cd057188456c765f2680f3aef40f2231",
+			"pointsCBuffer": "8a77d57e4e8ac95104243a97eaa14154",
 			"Resoultion": 16,
-			"ComputeData": {
-				"ChannelMask": {
-					"X": 0.0,
-					"Y": 0.0,
-					"Z": 0.0,
-					"W": 0.0
+			"ComputeData": [
+				{
+					"ChannelMask": {
+						"X": 0.0,
+						"Y": 0.0,
+						"Z": 0.0,
+						"W": 0.0
+					},
+					"cellsA": 4,
+					"cellsB": 6,
+					"cellsC": 12,
+					"imgSize": 0,
+					"persistence": 0.87484473
 				},
-				"cellsA": 6,
-				"cellsB": 5,
-				"cellsC": 4,
-				"imgSize": 16,
-				"persistence": 0.5
-			}
+				{
+					"ChannelMask": {
+						"X": 0.0,
+						"Y": 0.0,
+						"Z": 0.0,
+						"W": 0.0
+					},
+					"cellsA": 6,
+					"cellsB": 8,
+					"cellsC": 4,
+					"imgSize": 0,
+					"persistence": 0.2624223
+				},
+				{
+					"ChannelMask": {
+						"X": 0.0,
+						"Y": 0.0,
+						"Z": 0.0,
+						"W": 0.0
+					},
+					"cellsA": 4,
+					"cellsB": 12,
+					"cellsC": 16,
+					"imgSize": 0,
+					"persistence": 0.3905279
+				},
+				{
+					"ChannelMask": {
+						"X": 0.0,
+						"Y": 0.0,
+						"Z": 0.0,
+						"W": 0.0
+					},
+					"cellsA": 6,
+					"cellsB": 6,
+					"cellsC": 6,
+					"imgSize": 0,
+					"persistence": 0.17701855
+				}
+			]
 		}
 	],
 	"Shader": "00000258ac09da6f0000004300000073"
@@ -257,14 +339,14 @@
 			"Transform": {
 				"Translation": {
 					"X": 0.0,
-					"Y": 10000.0,
+					"Y": 100000.0,
 					"Z": 30000.0
 				}
 			},
 			"Size": {
-				"X": 100000.0,
-				"Y": 1000.0,
-				"Z": 100000.0
+				"X": 1000000.0,
+				"Y": 100000.0,
+				"Z": 1000000.0
 			}
 		}
 	]
