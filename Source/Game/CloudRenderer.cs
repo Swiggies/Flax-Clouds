@@ -50,7 +50,6 @@ namespace Game
     {
         private GPUPipelineState _psFullscreen;
         private Shader _shader;
-        public int imgSize;
         public bool generateNoise = false;
         public Actor Sun;
         public BoxCollider CloudBounds;
@@ -58,7 +57,9 @@ namespace Game
         [Range(0,100)]
         public int Steps;
         public Float4 PhaseParams;
+        [Limit(0, 1, sliderSpeed: 0.01f)]
         public Float4 ShapeNoiseWeights;
+        [Limit(0, 1, sliderSpeed: 0.01f)]
         public Float3 DetailNoiseWeights;
         public Float3 CloudOffset;
         [Range(0, 1)]
@@ -75,6 +76,8 @@ namespace Game
         public int LightSteps;
         public float DetailNoiseWeight;
         public Float2 EdgeFade;
+        public float RayOffsetStrength;
+        public Texture BlueNoiseTexture;
 
         public CloudData[] CloudsData = new CloudData[2];
 
@@ -102,13 +105,13 @@ namespace Game
             public Matrix InvViewProjMatrix;
             public Float4 ViewInfo;
             public Float3 CameraPos;
-            public float buffer0;
-            public Float3 CameraDir;
-            public float buffer1;
-            public Float3 SunDir;
-            public float buffer2;
-            public Float2 ProjectionAB;
             public float Time;
+            public Float3 CameraDir;
+            public float buffer0;
+            public Float3 SunDir;
+            public float buffer1;
+            public Float2 ProjectionAB;
+            public Float2 ScreenSize;
         }
 
         [StructLayout(LayoutKind.Sequential)]
@@ -132,6 +135,7 @@ namespace Game
             public float LightAbsorptionThroughCloud;
             public int Steps;
             public int LightSteps;
+            public float RayOffsetStrength;
         }
 
         public override void OnEnable()
@@ -320,6 +324,7 @@ namespace Game
                 renderData.CameraDir = cam.Direction;
                 renderData.ProjectionAB = new Float2(cam.NearPlane, cam.FarPlane);
                 renderData.Time = Time.TimeSinceStartup;
+                renderData.ScreenSize = Screen.Size;
 
                 context.UpdateCB(cb1, new IntPtr(&renderData));
             }
@@ -345,7 +350,7 @@ namespace Game
                 cloudParams.ShapeNoiseWeights = ShapeNoiseWeights;
                 cloudParams.DetailNoiseWeights = DetailNoiseWeights;
                 cloudParams.DetailNoiseWeight = DetailNoiseWeight;
-
+                cloudParams.RayOffsetStrength = RayOffsetStrength;
                 context.UpdateCB(cb2, new IntPtr(&cloudParams));
             }
 
@@ -358,6 +363,7 @@ namespace Game
                 context.BindSR(2, CloudsData[0].cloudTexture.ViewVolume());
             if (CloudsData[1].cloudTexture != null)
                 context.BindSR(3, CloudsData[1].cloudTexture.ViewVolume());
+            context.BindSR(4, BlueNoiseTexture.Texture.View());
             context.SetState(_psFullscreen);
             context.SetRenderTarget(output.View());
             context.DrawFullscreenTriangle();

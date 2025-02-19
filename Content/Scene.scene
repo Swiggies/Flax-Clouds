@@ -100,10 +100,10 @@
 					"Z": 0.0
 				},
 				"Orientation": {
-					"X": -0.04357840493321419,
-					"Y": -0.04357786849141121,
-					"Z": -0.0019026740919798613,
-					"W": 0.99809730052948
+					"X": -0.15428957343101502,
+					"Y": -0.16301557421684266,
+					"Z": -0.025819217786192895,
+					"W": 0.9741427302360535
 				}
 			}
 		},
@@ -112,47 +112,53 @@
 			"TypeName": "Game.CloudRenderer",
 			"ParentID": "c7dee9c94974e51815c5db8ccaea9184",
 			"V": {
-	"imgSize": 64,
 	"Sun": "466d84e04fd274b72a17c59c92955ce0",
 	"CloudBounds": "8673af1542362bbbabbefca66a43a0c0",
-	"Steps": 50,
+	"Steps": 35,
 	"PhaseParams": {
-		"X": 0.82,
+		"X": 0.92,
 		"Y": 0.8,
-		"Z": 0.02,
-		"W": 0.08
+		"Z": 0.07,
+		"W": 0.25
 	},
 	"ShapeNoiseWeights": {
 		"X": 1.0,
-		"Y": 0.5,
-		"Z": -0.3,
-		"W": 0.2
+		"Y": 0.82,
+		"Z": 1.4901161E-08,
+		"W": 0.28
 	},
 	"DetailNoiseWeights": {
-		"X": 1.0,
+		"X": 0.41000003,
+		"Y": 0.35999998,
+		"Z": 0.86
+	},
+	"CloudOffset": {
+		"X": -56.0,
 		"Y": 0.0,
 		"Z": 0.0
 	},
 	"CloudScale": 0.0020435138,
-	"DetailCloudScale": 0.67999995,
-	"DensityThreshold": -4.549999,
-	"DensityMultiplier": 1.0,
+	"DetailCloudScale": 0.035,
+	"DensityThreshold": -4.3999996,
+	"DensityMultiplier": 0.7683923,
 	"LightAbsorbtion": 0.3,
-	"DarknessThreshold": -0.1,
-	"LightAbsorptionThroughCloud": 0.08,
-	"LightSteps": 4,
-	"DetailNoiseWeight": 0.8,
+	"DarknessThreshold": 52.9,
+	"LightAbsorptionThroughCloud": 0.15,
+	"LightSteps": 2,
+	"DetailNoiseWeight": 4.2,
 	"EdgeFade": {
-		"X": 0.2,
-		"Y": 0.2
+		"X": 17.0,
+		"Y": 72.0
 	},
+	"RayOffsetStrength": 50000.0,
+	"BlueNoiseTexture": "fd375ef54820694fd5496781bddb6baa",
 	"CloudsData": [
 		{
-			"cloudTexture": "ee4e1b244b7e879e9b329fadf11ba7d6",
-			"pointsABuffer": "c9ae2aff48457747657abeae3efd0308",
-			"pointsBBuffer": "bcc39dd74f656e803e79d9908a6c8e90",
-			"pointsCBuffer": "5abb00b54e615bd7e928bf8fc6fd8107",
-			"Resoultion": 256,
+			"cloudTexture": "fde5c0a24a1f9a6451f839b1be46d4c4",
+			"pointsABuffer": "fb081c1c4973134752efe7b43ff59047",
+			"pointsBBuffer": "7b6730074be9133a1c178384276934de",
+			"pointsCBuffer": "f9200feb42c006b6fa5f129eef96bc7f",
+			"Resoultion": 128,
 			"ComputeData": [
 				{
 					"ChannelMask": {
@@ -161,11 +167,11 @@
 						"Z": 0.0,
 						"W": 0.0
 					},
-					"cellsA": 4,
+					"cellsA": 3,
 					"cellsB": 7,
-					"cellsC": 8,
+					"cellsC": 11,
 					"imgSize": 0,
-					"persistence": 1.0
+					"persistence": 0.65
 				},
 				{
 					"ChannelMask": {
@@ -174,11 +180,11 @@
 						"Z": 0.0,
 						"W": 0.0
 					},
-					"cellsA": 4,
-					"cellsB": 7,
-					"cellsC": 8,
+					"cellsA": 9,
+					"cellsB": 15,
+					"cellsC": 23,
 					"imgSize": 0,
-					"persistence": 0.54192543
+					"persistence": 0.21972042
 				},
 				{
 					"ChannelMask": {
@@ -209,11 +215,11 @@
 			]
 		},
 		{
-			"cloudTexture": "d4f8a43f46c168fd9bb14a8a24847b01",
-			"pointsABuffer": "c061234547976acc85a0b198f5408173",
-			"pointsBBuffer": "cd057188456c765f2680f3aef40f2231",
-			"pointsCBuffer": "8a77d57e4e8ac95104243a97eaa14154",
-			"Resoultion": 16,
+			"cloudTexture": "6fac7efc482f481258bb40aec31cf5b3",
+			"pointsABuffer": "1e358a6247a5c10694b339baa7bb3313",
+			"pointsBBuffer": "98a2d21f48a495d2cc8467b5acd8e10b",
+			"pointsCBuffer": "15b5666949b0552171d25a8b0929336d",
+			"Resoultion": 64,
 			"ComputeData": [
 				{
 					"ChannelMask": {
@@ -252,7 +258,7 @@
 					"cellsB": 12,
 					"cellsC": 16,
 					"imgSize": 0,
-					"persistence": 0.3905279
+					"persistence": 0.49052793
 				},
 				{
 					"ChannelMask": {
@@ -261,11 +267,11 @@
 						"Z": 0.0,
 						"W": 0.0
 					},
-					"cellsA": 6,
+					"cellsA": 12,
 					"cellsB": 6,
-					"cellsC": 6,
+					"cellsC": 8,
 					"imgSize": 0,
-					"persistence": 0.17701855
+					"persistence": 0.8447205
 				}
 			]
 		}

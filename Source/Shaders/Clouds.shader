@@ -120,6 +120,7 @@ void CS_Worley3D(uint3 groupID : SV_DispatchThreadID)
     float maxVal = 1 + (persistence) + (persistence * persistence);
 
     noiseSum /= maxVal;
+    noiseSum = 1 - noiseSum;
 
     // float4 newColor = float4(noiseSum * ChannelMask.x, noiseSum * ChannelMask.y, noiseSum * ChannelMask.z, noiseSum * ChannelMask.w);
     float3 index = groupID;
@@ -141,13 +142,13 @@ float4x4 CamToWorld;
 float4x4 InvViewProjMatrix;
 float4 ViewInfo;
 float3 CameraPos;
-float buffer0;
-float3 CameraDir;
-float buffer1;
-float3 SunDir;
-float buffer2;
-float2 ProjectionAB;
 float Time;
+float3 CameraDir;
+float buffer0;
+float3 SunDir;
+float buffer1;
+float2 ProjectionAB;
+float2 ScreenSize;
 META_CB_END
 
 // Texture3D<float4> _NoiseTex;
@@ -174,12 +175,14 @@ float DarknessThreshold;
 float LightAbsorptionThroughCloud;
 int Steps;
 int LightSteps;
+float RayOffsetStrength;
 META_CB_END
 
 Texture2D Input : register(t0);
 Texture2D Depth : register(t1);
 Texture3D<float4> Cloud : register(t2);
 Texture3D<float4> DetailCloud : register(t3);
+Texture2D<float> BlueNoise : register(t4);
 
 int permp(int i1, int i2)
 {
@@ -254,12 +257,14 @@ float2 RayBoxDst(float3 boundsMin, float3 boundsMax, float3 rayOrigin, float3 ra
 
 float SampleDensity(float3 position, float3 entry)
 {
+    const float baseScale = 1/1000.0;
     float3 size = BoundsMax - BoundsMin;
     float3 boundsCenter = (BoundsMin + BoundsMax) * 0.5;
 
-    float dstFromEdgeX = min(EdgeFade.x, min(position.x - BoundsMin.x, BoundsMax.x - position.x));
-    float dstFromEdgeZ = min(EdgeFade.x, min(position.z - BoundsMin.z, BoundsMax.z - position.z));
-    float edgeWeight = min(dstFromEdgeZ, dstFromEdgeX) / EdgeFade.x;
+    const float edgeFadeDst = 50;
+    float dstFromEdgeX = min(edgeFadeDst, min(position.x - BoundsMin.x, BoundsMax.x - position.x));
+    float dstFromEdgeZ = min(edgeFadeDst, min(position.z - BoundsMin.z, BoundsMax.z - position.z));
+    float edgeWeight = min(dstFromEdgeZ, dstFromEdgeX) / 50;
 
     float gMin = .2;
     float gMax = .7;
@@ -267,13 +272,13 @@ float SampleDensity(float3 position, float3 entry)
     float heightGradient = saturate(remap(heightPercent, 0.0, gMin, 0, 1)) * saturate(remap(heightPercent, 1, gMax, 0, 1));
     heightGradient *= edgeWeight;
 
-    float3 uvw = position * CloudScale * 0.001 + CloudOffset * 0.1;
+    float3 uvw = position * baseScale;
 
     // float4 shape = 1 - Cloud.SampleLevel(SamplerLinearWrap, uvw, 0);
     // float4 density = max(0, shape - DensityThreshold) * DensityMultiplier;
 
     // Calculate base shape density
-    float4 shapeNoise = 1-Cloud.SampleLevel(SamplerLinearWrap, uvw, 0);
+    float4 shapeNoise = Cloud.SampleLevel(SamplerLinearWrap, uvw * CloudScale, 0);
     float4 normalizedShapeWeights = ShapeNoiseWeights / dot(ShapeNoiseWeights, 1);
     float shapeFBM = dot(shapeNoise, normalizedShapeWeights) * heightGradient;
     float baseShapeDensity = shapeFBM + DensityThreshold * .1;
@@ -281,8 +286,8 @@ float SampleDensity(float3 position, float3 entry)
     // Save sampling from detail tex if shape density <= 0
     if (baseShapeDensity > 0) {
         // Sample detail noise
-        float3 detailSamplePos = position * DetailCloudScale * 0.01;
-        float4 detailNoise = 1-DetailCloud.SampleLevel(SamplerLinearWrap, detailSamplePos, 0);
+        float3 detailSamplePos = uvw * DetailCloudScale;
+        float4 detailNoise = DetailCloud.SampleLevel(SamplerLinearWrap, detailSamplePos, 0);
         float3 normalizedDetailWeights = DetailNoiseWeights / dot(DetailNoiseWeights, 1);
         float detailFBM = dot(detailNoise, normalizedDetailWeights);
 
@@ -330,6 +335,16 @@ float LinearizeDepth(float4 depth){
    return ViewInfo.w / (((float)depth.x).x - ViewInfo.z);
 }
 
+float2 squareUV(float2 uv) {
+    float width =  ScreenSize.x;
+    float height = ScreenSize.y;
+    //float minDim = min(width, height);
+    float scale = 1000;
+    float x = uv.x * width;
+    float y = uv.y * height;
+    return float2 (x/scale, y/scale);
+}
+
 META_PS(true, FEATURE_LEVEL_SM5)
 float4 PS_Fullscreen(Quad_VS2PS i) : SV_Target0
 {
@@ -340,38 +355,46 @@ float4 PS_Fullscreen(Quad_VS2PS i) : SV_Target0
     float3 main = Input.SampleLevel(SamplerLinearClamp, uv, 0).rgb;
     float3 startPos = CameraPos;
     float3 rayVector = worldPos - startPos;
-    float2 noise = float2(rand1(uv.x + Time), rand1(uv.y + Time));
-    float3 rayDir = normalize(rayVector + float3(noise.x, noise.y, 0));
+    float3 rayDir = normalize(rayVector);
     float rayLength = length(rayVector);
 
     float2 boxInfo = RayBoxDst(BoundsMin, BoundsMax, startPos, rayDir);
     float4 output = float4(main, 1);
 
-    // float4 output = float4(main.rgb, 1);
+    float3 entry = startPos.xyz + rayDir.xyz * boxInfo.x;
 
-    float distTravelled = 0;
+    float randomOffset = BlueNoise.SampleLevel(SamplerLinearWrap, squareUV(uv*3 + Time), 0);
+    randomOffset *= RayOffsetStrength;
+
+    float distTravelled = randomOffset;
     float stepSize = boxInfo.y / Steps;
     float distLimit = boxInfo.y;
-
-    float3 entry = startPos.xyz + rayDir.xyz * boxInfo.x;
 
     float cosAngle = dot(rayDir.xyz, SunDir.xyz);
     float phaseVal = phase(cosAngle);
 
-    float totalDensity = 0;
     float lightEnergy = 0;
     float transmittance = 1;
     float3 rayPos = startPos;
-    float test = 0;
+
+    bool hasHit = false;
+
     while (distTravelled < distLimit)
     {
         // float3 rayPos = startPos + rayDir * (boxInfo.x + distTravelled);
         rayPos = entry + rayDir * distTravelled;
 
-        totalDensity += SampleDensity(rayPos, entry);
         float density = SampleDensity(rayPos, entry);
 
         if (density > 0) {
+
+            if (!hasHit)
+            {
+                hasHit = true;
+                stepSize *= 0.25;
+                distTravelled -= (stepSize * 3.0);
+            }
+
             float lightTransmittance = LightMarch(rayPos, entry);
             lightEnergy += density * stepSize * transmittance * lightTransmittance * phaseVal;
             transmittance *= exp(-density * stepSize * LightAbsorptionThroughCloud);
@@ -387,7 +410,7 @@ float4 PS_Fullscreen(Quad_VS2PS i) : SV_Target0
     float3 col = main * transmittance + cloudCol;
 
     output = float4(col, 1);
-
+    output = float4(lerp(main.rgb, col.rgb, d), 1);
     return output;
 }
 
