@@ -1,7 +1,7 @@
 {
 	"ID": "5d368ddd4e9c583998fb28a56686e459",
 	"TypeName": "FlaxEngine.SceneAsset",
-	"EngineBuild": 6605,
+	"EngineBuild": 6802,
 	"Data": [
 		{
 			"ID": "5d368ddd4e9c583998fb28a56686e459",
@@ -29,10 +29,10 @@
 					"Z": 0.0
 				},
 				"Orientation": {
-					"X": -0.9240239262580872,
-					"Y": 0.0759769007563591,
-					"Z": -0.2649601399898529,
-					"W": -0.2649594843387604
+					"X": -0.9167713522911072,
+					"Y": 0.08288673311471939,
+					"Z": -0.2628806531429291,
+					"W": -0.28905680775642395
 				}
 			}
 		},
@@ -100,10 +100,10 @@
 					"Z": 0.0
 				},
 				"Orientation": {
-					"X": -0.15428957343101502,
-					"Y": -0.16301557421684266,
-					"Z": -0.025819217786192895,
-					"W": 0.9741427302360535
+					"X": -0.1558397114276886,
+					"Y": -0.08608269691467285,
+					"Z": -0.013634205795824528,
+					"W": 0.9839298129081726
 				}
 			}
 		},
@@ -114,7 +114,7 @@
 			"V": {
 	"Sun": "466d84e04fd274b72a17c59c92955ce0",
 	"CloudBounds": "8673af1542362bbbabbefca66a43a0c0",
-	"Steps": 35,
+	"Steps": 50,
 	"PhaseParams": {
 		"X": 0.92,
 		"Y": 0.8,
@@ -129,35 +129,41 @@
 	},
 	"DetailNoiseWeights": {
 		"X": 0.41000003,
-		"Y": 0.35999998,
+		"Y": 0.48999998,
 		"Z": 0.86
 	},
 	"CloudOffset": {
-		"X": -56.0,
-		"Y": 0.0,
-		"Z": 0.0
+		"X": -620.0,
+		"Y": -2023.0,
+		"Z": -1325.0
 	},
-	"CloudScale": 0.0020435138,
-	"DetailCloudScale": 0.035,
-	"DensityThreshold": -4.3999996,
-	"DensityMultiplier": 0.7683923,
+	"CloudScale": 0.0005537459,
+	"DetailCloudScale": 0.005,
+	"DensityThreshold": -3.4999995,
+	"DensityMultiplier": 0.30293155,
 	"LightAbsorbtion": 0.3,
 	"DarknessThreshold": 52.9,
 	"LightAbsorptionThroughCloud": 0.15,
 	"LightSteps": 2,
 	"DetailNoiseWeight": 4.2,
 	"EdgeFade": {
-		"X": 17.0,
-		"Y": 72.0
+		"X": 20000.0,
+		"Y": 20000.0
 	},
-	"RayOffsetStrength": 50000.0,
+	"RayOffsetStrength": 100000.0,
 	"BlueNoiseTexture": "fd375ef54820694fd5496781bddb6baa",
+	"CloudColor": {
+		"R": 1.0,
+		"G": 1.0,
+		"B": 1.0,
+		"A": 0.0
+	},
 	"CloudsData": [
 		{
-			"cloudTexture": "fde5c0a24a1f9a6451f839b1be46d4c4",
-			"pointsABuffer": "fb081c1c4973134752efe7b43ff59047",
-			"pointsBBuffer": "7b6730074be9133a1c178384276934de",
-			"pointsCBuffer": "f9200feb42c006b6fa5f129eef96bc7f",
+			"cloudTexture": "c202f6f04383261651f766ae20db5232",
+			"pointsABuffer": "6f931c0c457057abc66b868e94149cc9",
+			"pointsBBuffer": "20090e6a45cc03cb950921afa661fdc5",
+			"pointsCBuffer": "be180c394b8ff500dd58339cbf2256a7",
 			"Resoultion": 128,
 			"ComputeData": [
 				{
@@ -171,7 +177,7 @@
 					"cellsB": 7,
 					"cellsC": 11,
 					"imgSize": 0,
-					"persistence": 0.65
+					"persistence": 0.37277257
 				},
 				{
 					"ChannelMask": {
@@ -215,10 +221,10 @@
 			]
 		},
 		{
-			"cloudTexture": "6fac7efc482f481258bb40aec31cf5b3",
-			"pointsABuffer": "1e358a6247a5c10694b339baa7bb3313",
-			"pointsBBuffer": "98a2d21f48a495d2cc8467b5acd8e10b",
-			"pointsCBuffer": "15b5666949b0552171d25a8b0929336d",
+			"cloudTexture": "ede511284616eff926eef288997fde36",
+			"pointsABuffer": "e2073e774bdf65993fb09b857d0ffb53",
+			"pointsBBuffer": "6ed85cf845ced72b6740f4ab5b36c336",
+			"pointsCBuffer": "8cef954e4f444a6f6da6d0993250fb5e",
 			"Resoultion": 64,
 			"ComputeData": [
 				{
@@ -332,7 +338,9 @@
 				"SSR": {},
 				"AA": {
 					"OverrideFlags": 1,
-					"Mode": 2
+					"Mode": 2,
+					"TAA_StationaryBlending": 0.9900000095367432,
+					"TAA_MotionBlending": 0.9900000095367432
 				},
 				"PostFxMaterials": {}
 			}
@@ -345,14 +353,14 @@
 			"Transform": {
 				"Translation": {
 					"X": 0.0,
-					"Y": 100000.0,
+					"Y": 500000.0,
 					"Z": 30000.0
 				}
 			},
 			"Size": {
-				"X": 1000000.0,
-				"Y": 100000.0,
-				"Z": 1000000.0
+				"X": 5000000.0,
+				"Y": 500000.0,
+				"Z": 5000000.0
 			}
 		}
 	]

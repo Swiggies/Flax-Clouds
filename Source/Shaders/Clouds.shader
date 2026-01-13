@@ -159,6 +159,7 @@ META_CB_END
 META_CB_BEGIN(2, CloudParams)
 float4 PhaseParams;
 float4 ShapeNoiseWeights;
+float4 CloudColor;
 float3 DetailNoiseWeights;
 float DetailNoiseWeight;
 float3 BoundsMin;
@@ -261,10 +262,10 @@ float SampleDensity(float3 position, float3 entry)
     float3 size = BoundsMax - BoundsMin;
     float3 boundsCenter = (BoundsMin + BoundsMax) * 0.5;
 
-    const float edgeFadeDst = 50;
+    const float edgeFadeDst = EdgeFade.x;
     float dstFromEdgeX = min(edgeFadeDst, min(position.x - BoundsMin.x, BoundsMax.x - position.x));
     float dstFromEdgeZ = min(edgeFadeDst, min(position.z - BoundsMin.z, BoundsMax.z - position.z));
-    float edgeWeight = min(dstFromEdgeZ, dstFromEdgeX) / 50;
+    float edgeWeight = min(dstFromEdgeZ, dstFromEdgeX) / edgeFadeDst;
 
     float gMin = .2;
     float gMax = .7;
@@ -272,7 +273,7 @@ float SampleDensity(float3 position, float3 entry)
     float heightGradient = saturate(remap(heightPercent, 0.0, gMin, 0, 1)) * saturate(remap(heightPercent, 1, gMax, 0, 1));
     heightGradient *= edgeWeight;
 
-    float3 uvw = position * baseScale;
+    float3 uvw = (position * baseScale) + CloudOffset;
 
     // float4 shape = 1 - Cloud.SampleLevel(SamplerLinearWrap, uvw, 0);
     // float4 density = max(0, shape - DensityThreshold) * DensityMultiplier;
@@ -284,7 +285,7 @@ float SampleDensity(float3 position, float3 entry)
     float baseShapeDensity = shapeFBM + DensityThreshold * .1;
 
     // Save sampling from detail tex if shape density <= 0
-    if (baseShapeDensity > 0) {
+    if (baseShapeDensity > 0.01) {
         // Sample detail noise
         float3 detailSamplePos = uvw * DetailCloudScale;
         float4 detailNoise = DetailCloud.SampleLevel(SamplerLinearWrap, detailSamplePos, 0);
@@ -406,7 +407,7 @@ float4 PS_Fullscreen(Quad_VS2PS i) : SV_Target0
         distTravelled += stepSize;
     }
 
-    float3 cloudCol = lightEnergy * float3(1,1,1);
+    float3 cloudCol = lightEnergy * CloudColor;
     float3 col = main * transmittance + cloudCol;
 
     output = float4(col, 1);

@@ -62,7 +62,7 @@ namespace Game
         [Limit(0, 1, sliderSpeed: 0.01f)]
         public Float3 DetailNoiseWeights;
         public Float3 CloudOffset;
-        [Range(0, 1)]
+        [Range(0, 0.01f)]
         public float CloudScale;
         [Limit(0, sliderSpeed:0.01f)]
         public float DetailCloudScale;
@@ -78,6 +78,7 @@ namespace Game
         public Float2 EdgeFade;
         public float RayOffsetStrength;
         public Texture BlueNoiseTexture;
+        public Color CloudColor;
 
         public CloudData[] CloudsData = new CloudData[2];
 
@@ -119,6 +120,7 @@ namespace Game
         {
             public Float4 PhaseParams;
             public Float4 ShapeNoiseWeights;
+            public Float4 CloudColor;
             public Float3 DetailNoiseWeights;
             public float DetailNoiseWeight;
             public Float3 BoundsMin;
@@ -351,6 +353,7 @@ namespace Game
                 cloudParams.DetailNoiseWeights = DetailNoiseWeights;
                 cloudParams.DetailNoiseWeight = DetailNoiseWeight;
                 cloudParams.RayOffsetStrength = RayOffsetStrength;
+                cloudParams.CloudColor = CloudColor;
                 context.UpdateCB(cb2, new IntPtr(&cloudParams));
             }
 
